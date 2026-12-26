@@ -144,12 +144,12 @@
   <div class="content">
     <div class="container">
       <h1>Privacy Policy</h1>
-      <p class="last-updated">Last updated: February 8, 2026</p>
+      <p class="last-updated">Last updated: December 25, 2026</p>
 
       <p>IG Search ("the Extension") is a Chrome browser extension that lets you search through posts on Instagram profiles by caption text. This privacy policy explains what data the Extension accesses, how it is stored, and your rights regarding that data.</p>
 
-      <h2>Data we collect</h2>
-      <p>The Extension collects the following data from Instagram pages you visit while using it:</p>
+      <h2>Data stored on your device</h2>
+      <p>The Extension saves the following data from Instagram pages you use it on:</p>
       <ul>
         <li><strong>Post metadata</strong> &mdash; captions, thumbnails, shortcodes, timestamps, and whether a post is pinned or a video</li>
         <li><strong>Profile metadata</strong> &mdash; usernames and profile pictures of profiles you choose to load</li>
@@ -157,16 +157,32 @@
       <p>This data is collected <strong>only</strong> when you explicitly click the "Load Posts" button on a profile page. The Extension does not collect data in the background or on pages you do not interact with.</p>
 
       <h2>How data is stored</h2>
-      <p>All data is stored <strong>locally on your device</strong> using your browser's built-in storage (<code>chrome.storage.local</code>). No data is ever transmitted to any external server, database, or third-party service.</p>
+      <p>This data is stored <strong>locally on your device</strong> using your browser's built-in storage (<code>chrome.storage.local</code>). It is never transmitted to any server, database, or third-party service.</p>
+
+      <h2>Optional anonymous usage statistics</h2>
+      <p>The Extension can send anonymous usage statistics that help us find problems and improve it. <strong>They are off unless you turn them on.</strong> The Extension asks you once, and you can change your answer at any time in the Extension's Help screen.</p>
+      <p>If you turn them on, the Extension sends:</p>
+      <ul>
+        <li><strong>Which features you use</strong> &mdash; for example opening the panel, loading posts, searching, opening a result, or clearing data</li>
+        <li><strong>How loading performs</strong> &mdash; whether a load finished, stopped, or failed and why; how long it took; and roughly how many posts it loaded (in ranges such as &ldquo;101&ndash;500&rdquo;)</li>
+        <li><strong>Search statistics</strong> &mdash; how many words a search had and roughly how many results it found, never the words themselves</li>
+        <li><strong>A daily summary</strong> &mdash; how many profiles you have saved, roughly how many posts, and roughly how much space they take up</li>
+        <li><strong>Your answer to an optional one-question survey</strong> about what you use the Extension for, if you choose to answer</li>
+        <li><strong>Basic technical details</strong> &mdash; the Extension version, your operating system (for example &ldquo;mac&rdquo;), your browser language, and your time zone setting (for example &ldquo;America/New_York&rdquo;), which shows roughly where users are</li>
+        <li><strong>A random ID</strong> created on your device, so we can tell how many people use the Extension. It is not linked to your name, email, Instagram account, or browser. Turning statistics off deletes it, and turning them back on creates a new one.</li>
+      </ul>
+      <p>The statistics <strong>never</strong> include the profiles you visit or load, usernames, links, what you search for, captions, images, or any other post content. The Extension only lets a fixed list of event names and values through, so this information can't be sent even by mistake.</p>
+      <p>Statistics are sent to <a href="https://posthog.com" target="_blank" rel="noopener">PostHog</a>, the analytics service we use to store and view them. We turn off PostHog's location lookup, so your IP address is not used to work out where you are, and PostHog does not store it. We look at the statistics in aggregate, to see how the Extension is used and where it breaks. Because the statistics are not linked to you, we cannot look up or delete one person's statistics; turning statistics off stops them immediately.</p>
 
       <h2>How data is used</h2>
-      <p>The collected data is used solely to power the Extension's search functionality &mdash; allowing you to search through post captions, view thumbnails, and navigate to posts on Instagram. The data is not used for any other purpose.</p>
+      <p>The post and profile data saved on your device is used solely to power the Extension's search functionality &mdash; allowing you to search through post captions, view thumbnails, and navigate to posts on Instagram. It is not used for any other purpose. Optional usage statistics are used only to maintain and improve the Extension.</p>
 
-      <h2>Network interception</h2>
-      <p>The Extension intercepts network requests made by Instagram's website (specifically, GraphQL and API responses) in order to capture post data as it loads. This interception happens entirely within your browser and is necessary for the Extension's core functionality. No intercepted data is transmitted externally.</p>
+      <h2>How posts are loaded</h2>
+      <p>When you click "Load Posts", the Extension asks Instagram for that profile's posts, using the same kind of request Instagram's own website makes, and reads Instagram's responses (it also reads the responses Instagram's website receives as the page loads). These requests go only to Instagram, run entirely within your browser, and are necessary for the Extension's core functionality. Post data is never sent anywhere else.</p>
 
       <h2>Third-party sharing</h2>
-      <p>We do not collect, transmit, sell, or share any user data with any third party. There are no analytics, tracking scripts, or external services of any kind.</p>
+      <p>We do not sell user data, use it for advertising, or share it with anyone, except that optional usage statistics are sent to PostHog as described above. Saved posts and profiles never leave your device.</p>
+      <p>The use of information received from the Extension adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/" target="_blank" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 
       <h2>Data retention and deletion</h2>
       <p>Data is retained locally until you choose to delete it. You can delete data at any time using the Extension's built-in controls:</p>
@@ -180,7 +196,7 @@
       <p>The Extension requests the following browser permissions:</p>
       <ul>
         <li><strong>storage</strong> &mdash; to save post data locally on your device</li>
-        <li><strong>activeTab</strong> &mdash; to interact with the Instagram tab you are currently viewing</li>
+        <li><strong>unlimitedStorage</strong> &mdash; so profiles with thousands of posts fit; without it, Chrome limits the Extension to 10&nbsp;MB, about 5,000 posts</li>
         <li><strong>Host access to instagram.com</strong> &mdash; to inject the search panel and capture post data on Instagram pages</li>
       </ul>
 

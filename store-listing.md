@@ -22,7 +22,7 @@ IG Search lets you search through posts on any Instagram profile by caption text
 HOW IT WORKS
 1. Visit any Instagram profile
 2. Click the IG Search icon in the top-right corner
-3. Click "Load Posts" — the page scrolls automatically and saves all posts to your browser
+3. Click "Load Posts" — posts load straight from Instagram, about 1,500 a minute, and are saved to your browser
 4. Type any keyword to instantly find matching posts
 
 KEY FEATURES
@@ -35,7 +35,7 @@ KEY FEATURES
 - Works in both dark and light mode
 
 PRIVACY FIRST
-All data stays on your device. Nothing is ever sent to any server. No accounts, no sign-ups, no tracking, no analytics. You can clear your data at any time from within the extension.
+Your saved posts stay on your device and are never sent to any server. No accounts, no sign-ups. Anonymous usage stats are off unless you turn them on, and never include the profiles you visit, your searches, or post content. You can clear your data at any time from within the extension.
 ```
 
 ---
@@ -60,12 +60,12 @@ Enables keyword search across posts on Instagram profiles by capturing and stori
 
 ### storage
 ```
-Used to save post data (captions, thumbnails, timestamps) locally on the user's device via chrome.storage.local so that posts can be searched without re-loading. No data is transmitted externally.
+Used to save post data (captions, thumbnails, timestamps) locally on the user's device via chrome.storage.local so that posts can be searched without re-loading. Saved posts are never transmitted. It also keeps the user's choice about optional anonymous usage stats.
 ```
 
-### activeTab
+### unlimitedStorage
 ```
-Used to interact with the currently active Instagram tab when the user invokes the extension, ensuring the extension only operates on the page the user is actively viewing.
+Saved posts are kept on the user's device so they can be searched instantly. Chrome's default 10 MB limit holds only about 5,000 posts, so loading a larger profile failed to save. This permission lets large profiles fit. Nothing is transmitted.
 ```
 
 ### Host permission: https://*.instagram.com/*
@@ -75,29 +75,34 @@ Required to inject the search panel UI and content script into Instagram pages. 
 
 ### MAIN world content script
 ```
-A content script runs in the MAIN world at document_start to intercept Instagram's fetch/XHR API responses. This is necessary because Instagram loads post data via JavaScript API calls that are not accessible from the isolated content script world. The intercepted data (post captions, thumbnails, timestamps) is stored locally and never transmitted externally.
+A content script runs in the MAIN world at document_start to read Instagram's own fetch/XHR API responses, and, when the user clicks Load Posts, to request the profile's posts from Instagram the same way Instagram's page does. This is necessary because Instagram loads post data via JavaScript API calls that are not accessible from the isolated content script world. The post data (captions, thumbnails, timestamps) is stored only on the user's device and never sent anywhere else.
 ```
 
 ---
 
 ## Data Use Certification Checkboxes
 
-When filling out the "Privacy practices" tab, here's how to answer:
+When filling out the "Privacy practices" tab, here's how to answer (updated for v1.1.0, which adds opt-in anonymous usage stats):
 
 **Does your extension collect or use any user data?**
 → Yes
 
 **What data types does it collect?**
-→ "Website content" (post captions, thumbnails from instagram.com)
+→ "Website content": post captions and thumbnails from instagram.com, stored only on the user's device
+→ "User activity": opt-in anonymous usage stats (which features are used, load results, search word counts; never search text, profiles or post content)
+→ "Location": the browser's time zone setting (for example America/New_York), only for users who opt in. Location lookup from the IP address is turned off, and the IP address isn't stored
 
 **How is this data used?**
-→ Check ONLY: "Functionality" — the extension needs this data to provide its search feature
+→ Website content: the extension's search feature
+→ User activity and Location: maintaining and improving the extension (analytics), only with the user's opt-in
 
 **Is the data transferred to third parties?**
-→ No
+→ Usage stats go to PostHog (analytics service provider), only for users who opt in. Saved posts never leave the device.
 
 **Is the data sold to third parties?**
 → No
+
+**Certifications:** tick all three (not sold, not used for unrelated purposes, not used for creditworthiness or lending).
 
 ---
 
@@ -105,7 +110,7 @@ When filling out the "Privacy practices" tab, here's how to answer:
 
 Point this to wherever you host the landing page:
 ```
-https://YOUR-DOMAIN/privacy.html
+https://ig-search.com/privacy.html
 ```
 
 ---
