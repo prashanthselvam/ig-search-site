@@ -27,7 +27,7 @@ HOW IT WORKS
 
 KEY FEATURES
 - Search by caption text across any profile
-- Save and search multiple profiles
+- Save and search multiple profiles, even ones with thousands of posts
 - Search across all your saved profiles at once
 - Posts and Tagged tabs supported
 - Pinned posts stay at the top, just like on Instagram
@@ -36,6 +36,9 @@ KEY FEATURES
 
 PRIVACY FIRST
 Your saved posts stay on your device and are never sent to any server. No accounts, no sign-ups. Anonymous usage stats are off unless you turn them on, and never include the profiles you visit, your searches, or post content. You can clear your data at any time from within the extension.
+
+SUPPORT
+We would love to hear from you! You can reach us at support@ig-search.com
 ```
 
 ---
